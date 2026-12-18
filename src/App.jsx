@@ -12,7 +12,7 @@ import AdminDashboard from './pages/AdminDashboard'
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+      <div className="min-h-screen flex flex-col bg-[#041316] text-slate-900">
         <Navbar />
         <main className="flex-1">
           <Routes>
