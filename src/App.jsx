@@ -1,7 +1,6 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import Navbar from './components/Navbar'
-import SubmitNavbar from './components/SubmitNavbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import SubmitProblem from './pages/SubmitProblem'
@@ -36,7 +35,7 @@ function AppLayout() {
   if (isSubmit) {
     return (
       <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#071d20] text-[#e7eee5]">
-        <SubmitNavbar />
+        <Navbar />
         <main className="flex-1">
           <div key={location.pathname} className="page-transition">
             {routes}

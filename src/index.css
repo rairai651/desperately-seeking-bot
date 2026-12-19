@@ -1985,3 +1985,13 @@ body,
     width: auto;
   }
 }
+
+/* Fix /submit clipping under floating Navbar */
+.submission-page {
+  min-height: 100svh;
+  height: auto;
+  overflow-x: clip;
+  overflow-y: visible;
+  padding-top: 108px;
+  padding-bottom: 36px;
+}
