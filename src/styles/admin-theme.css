@@ -1,0 +1,170 @@
+/*
+ * Admin design tokens
+ * -------------------
+ * Every colour used by the admin dashboard is a CSS variable, exposed to
+ * Tailwind through `@theme inline`. Values are scoped to `.dsb-admin`, so the
+ * public pages are untouched. `[data-theme="dark"]` swaps the whole palette.
+ *
+ * Direction: calm, paper-like neutrals with a single deep-teal accent.
+ * No glow, no glass — hairline borders and soft shadows do the layering.
+ */
+
+@theme inline {
+  --font-ui: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --color-canvas: var(--dsb-canvas);
+  --color-surface: var(--dsb-surface);
+  --color-surface-2: var(--dsb-surface-2);
+  --color-surface-3: var(--dsb-surface-3);
+  --color-line: var(--dsb-line);
+  --color-line-strong: var(--dsb-line-strong);
+
+  --color-ink: var(--dsb-ink);
+  --color-ink-2: var(--dsb-ink-2);
+  --color-ink-3: var(--dsb-ink-3);
+
+  --color-brand: var(--dsb-brand);
+  --color-brand-hover: var(--dsb-brand-hover);
+  --color-brand-soft: var(--dsb-brand-soft);
+  --color-brand-ink: var(--dsb-brand-ink);
+  --color-on-brand: var(--dsb-on-brand);
+
+  --color-amber: var(--dsb-amber);
+  --color-amber-soft: var(--dsb-amber-soft);
+  --color-green: var(--dsb-green);
+  --color-green-soft: var(--dsb-green-soft);
+  --color-red: var(--dsb-red);
+  --color-red-soft: var(--dsb-red-soft);
+  --color-blue: var(--dsb-blue);
+  --color-blue-soft: var(--dsb-blue-soft);
+
+  --color-chart-1: var(--dsb-chart-1);
+  --color-chart-2: var(--dsb-chart-2);
+
+  --shadow-card: var(--dsb-shadow-card);
+  --shadow-pop: var(--dsb-shadow-pop);
+}
+
+.dsb-admin {
+  /* Light — warm paper neutrals, deep teal accent */
+  --dsb-canvas: #f5f6f3;
+  --dsb-surface: #ffffff;
+  --dsb-surface-2: #f1f3ef;
+  --dsb-surface-3: #e8ebe6;
+  --dsb-line: #e5e8e3;
+  --dsb-line-strong: #d3d8d2;
+
+  --dsb-ink: #172221;
+  --dsb-ink-2: #4c5957;
+  --dsb-ink-3: #7c8885;
+
+  --dsb-brand: #17605f;
+  --dsb-brand-hover: #0f4f4e;
+  --dsb-brand-soft: #e5f0ec;
+  --dsb-brand-ink: #135955;
+  --dsb-on-brand: #ffffff;
+
+  --dsb-amber: #93600f;
+  --dsb-amber-soft: #fbf1de;
+  --dsb-green: #2b7650;
+  --dsb-green-soft: #e3f1e8;
+  --dsb-red: #ac4137;
+  --dsb-red-soft: #f9e5e2;
+  --dsb-blue: #2f629a;
+  --dsb-blue-soft: #e4ecf7;
+
+  /* Validated with the dataviz palette checker (light, on #ffffff) */
+  --dsb-chart-1: #00897a;
+  --dsb-chart-2: #c27a2c;
+
+  --dsb-shadow-card: 0 1px 2px rgb(20 32 30 / 0.04), 0 1px 1px rgb(20 32 30 / 0.03);
+  --dsb-shadow-pop: 0 16px 40px -12px rgb(20 32 30 / 0.22), 0 2px 6px rgb(20 32 30 / 0.06);
+
+  color-scheme: light;
+  font-family: var(--font-ui);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  background: var(--dsb-canvas);
+  color: var(--dsb-ink);
+}
+
+.dsb-admin[data-theme="dark"] {
+  /* Dark — deep teal-black, solid surfaces, mint accent (no glow) */
+  --dsb-canvas: #0b1514;
+  --dsb-surface: #111d1c;
+  --dsb-surface-2: #172524;
+  --dsb-surface-3: #1e2e2d;
+  --dsb-line: #1f2e2d;
+  --dsb-line-strong: #2b3d3b;
+
+  --dsb-ink: #e6eeeb;
+  --dsb-ink-2: #a5b4b0;
+  --dsb-ink-3: #6f807c;
+
+  --dsb-brand: #a9d8cc;
+  --dsb-brand-hover: #bfe3d9;
+  --dsb-brand-soft: rgb(95 181 169 / 0.12);
+  --dsb-brand-ink: #8fd0c3;
+  --dsb-on-brand: #0a1a19;
+
+  --dsb-amber: #e2b56a;
+  --dsb-amber-soft: rgb(226 181 106 / 0.12);
+  --dsb-green: #6bcb97;
+  --dsb-green-soft: rgb(107 203 151 / 0.12);
+  --dsb-red: #ee8a7f;
+  --dsb-red-soft: rgb(238 138 127 / 0.12);
+  --dsb-blue: #86b4ea;
+  --dsb-blue-soft: rgb(134 180 234 / 0.12);
+
+  /* Validated with the dataviz palette checker (dark, on #111d1c) */
+  --dsb-chart-1: #2fa597;
+  --dsb-chart-2: #c98a40;
+
+  --dsb-shadow-card: 0 1px 2px rgb(0 0 0 / 0.25);
+  --dsb-shadow-pop: 0 18px 48px -12px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.3);
+
+  color-scheme: dark;
+}
+
+.dsb-admin ::selection {
+  background: var(--dsb-brand-soft);
+  color: var(--dsb-ink);
+}
+
+/* Thin, quiet scrollbars inside admin panels */
+.dsb-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--dsb-line-strong) transparent;
+}
+
+@keyframes dsb-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.dsb-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: var(--dsb-surface-2);
+}
+
+.dsb-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
+  animation: dsb-shimmer 1.6s ease-in-out infinite;
+}
+
+.dsb-admin[data-theme="dark"] .dsb-shimmer::after {
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.04), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dsb-shimmer::after {
+    animation: none;
+  }
+}

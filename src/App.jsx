@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -8,17 +8,35 @@ import Result from './pages/Result'
 import ProblemArchives from './pages/ProblemArchives'
 import UserProfile from './pages/UserProfile'
 import Auth from './pages/Auth'
-import AdminDashboard from './pages/AdminDashboard'
+// Keep the admin console out of the public bundle and isolated on /admin/*
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'))
 
 function AppLayout() {
   const location = useLocation()
-  const isSubmit = location.pathname.replace(/\/+$/, '') === '/submit'
+  const pathname = location.pathname.replace(/\/+$/, '') || '/'
+  const isSubmit = pathname === '/submit'
+  const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/')
 
   useEffect(() => {
     if (isSubmit) {
       window.scrollTo({ top: 0, behavior: 'smooth' })
     }
   }, [isSubmit])
+
+  if (isAdmin) {
+    return (
+      <Routes>
+        <Route
+          path="/admin/*"
+          element={
+            <Suspense fallback={null}>
+              <AdminDashboard />
+            </Suspense>
+          }
+        />
+      </Routes>
+    )
+  }
 
   const routes = (
     <Routes>
@@ -28,7 +46,6 @@ function AppLayout() {
       <Route path="/archives" element={<ProblemArchives />} />
       <Route path="/profile" element={<UserProfile />} />
       <Route path="/auth" element={<Auth />} />
-      <Route path="/admin" element={<AdminDashboard />} />
     </Routes>
   )
 

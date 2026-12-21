@@ -6,7 +6,6 @@ const centerLinks = [
   { label: 'Submit', mobileLabel: 'Submit Problem', desc: 'New case intake form', to: '/submit' },
   { label: 'Result & Chat', mobileLabel: 'Result & AI Chat', desc: 'AI analysis & discussion', to: '/result' },
   { label: 'Archives', mobileLabel: 'Problem Archives', desc: 'Resolved public cases', to: '/archives' },
-  { label: 'Admin', mobileLabel: 'Admin Dashboard', desc: 'Team review & verdicts', to: '/admin' },
 ]
 
 const rightLinks = [
