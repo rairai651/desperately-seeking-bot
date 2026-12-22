@@ -1,0 +1,103 @@
+/* User Profile — responsive + touch behaviour for every button/control.
+   Loaded after profile.css; all selectors are scoped to `.dsp-page` so no other page is affected. */
+
+/* ---------- all screens ---------- */
+.dsp-page { overflow-x: clip; }
+.dsp-aside { scroll-margin-top: 96px; }
+
+.dsp-page button,
+.dsp-page a,
+.dsp-page .dsp-row { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.dsp-page button:not(:disabled) { cursor: pointer; }
+.dsp-page button:disabled { cursor: default; }
+
+/* visible keyboard focus on the plain text buttons too */
+.dsp-page button:focus-visible,
+.dsp-page a:focus-visible {
+  outline: 2px solid rgba(94, 234, 212, 0.7);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.dsp-btn:focus-visible,
+.dsp-tab:focus-visible,
+.dsp-page-btn:focus-visible { border-radius: 9999px; }
+.dsp-row:focus-visible { border-radius: 16px; }
+
+.dsp-btn { justify-content: center; }
+.dsp-btn:disabled { opacity: 0.5; }
+
+/* the tab pill never overflows its container; it scrolls sideways instead */
+.dsp-tabs {
+  max-width: 100%;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.dsp-tabs::-webkit-scrollbar { display: none; }
+.dsp-tab { flex-shrink: 0; white-space: nowrap; }
+
+.dsp-profile-card h2,
+.dsp-profile-card span { overflow-wrap: anywhere; }
+
+/* ---------- phones (< 640px) ---------- */
+@media (max-width: 639.98px) {
+  .dsp-search { max-width: none; }
+
+  /* hero action buttons: full-width, thumb friendly */
+  .dsp-page section:first-of-type .dsp-btn { flex: 1 1 100%; }
+
+  /* submission rows: title can wrap, status chip is shown on its own line */
+  .dsp-row { flex-wrap: wrap; align-items: flex-start; padding: 14px; }
+  .dsp-row .truncate {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+  .dsp-row > span:last-child {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    padding-left: 52px;
+  }
+  .dsp-row > span:last-child .dsp-chip { display: inline-flex; }
+
+  /* verdict feedback buttons share the row evenly */
+  .dsp-aside .dsp-btn--sm { flex: 1 1 calc(50% - 6px); }
+
+  .dsp-stat p { white-space: normal; }
+  .dsp-stat__value { font-size: 28px; }
+}
+
+/* ---------- very small phones ---------- */
+@media (max-width: 380px) {
+  .dsp-aside .dsp-btn--sm { flex-basis: 100%; }
+  .dsp-tab { padding: 6px 10px; }
+}
+
+/* ---------- touch devices: comfortable tap targets, no sticky hover ---------- */
+@media (pointer: coarse) {
+  .dsp-btn { min-height: 44px; }
+  .dsp-btn--sm { min-height: 42px; }
+  .dsp-tab { min-height: 40px; }
+  .dsp-page-btn { height: 40px; min-width: 40px; }
+  .dsp-row__go { height: 34px; width: 34px; }
+  .dsp-search { min-height: 44px; }
+  /* 16px stops iOS Safari zooming the page when the search field is focused */
+  .dsp-search input { font-size: 16px; }
+
+  .dsp-page section button:not(.dsp-btn):not(.dsp-tab):not(.dsp-page-btn):not(.dsp-row),
+  .dsp-page aside button:not(.dsp-btn) {
+    min-height: 40px;
+    padding-inline: 4px;
+  }
+}
+
+@media (hover: none) {
+  .dsp-row:hover { background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02)); border-color: rgba(255, 255, 255, 0.08); }
+  .dsp-row--active:hover { background: linear-gradient(180deg, rgba(94, 234, 212, 0.09), rgba(255, 255, 255, 0.035)); border-color: rgba(94, 234, 212, 0.32); }
+  .dsp-row:hover .dsp-row__go,
+  .dsp-btn--cream:hover .dsp-btn__arrow { transform: none; }
+  .dsp-btn:active { transform: scale(0.97); }
+}
